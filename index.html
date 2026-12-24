@@ -1,0 +1,59 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXIOMA, matematika SMP</title>
+<style>
+:root{--b:#1D4ED8;--i:#14213D}
+body{margin:0;font-family:system-ui,sans-serif;background:#F4F6FB;color:var(--i);line-height:1.6}
+nav{background:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:18px}nav b{margin-right:auto;color:var(--b);font-size:22px}
+a{color:var(--b)}header{background:var(--b);color:#fff;padding:24px 20px}h1{margin:0}
+main{max-width:900px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid #D5DCEB;border-radius:12px;padding:16px;margin-bottom:12px;text-decoration:none;color:var(--i)}
+input,select,button{font:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #8794B0;margin:0 8px 8px 0}
+button{cursor:pointer;background:#fff}iframe{width:100%;border:0;border-radius:12px;background:#fff}
+.benar{background:#DCFCE7}.salah{background:#FEE2E2}
+</style></head><body>
+<nav><b>AXIOMA</b><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#info">Papan informasi</a></nav>
+<header><h1 id="judul"></h1></header><main id="isi"></main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const kartu=b=>`<a class="card" href="#bab/${b.id}"><b>${b.judul}</b><br>Kelas ${b.kelas}, ${b.topik}</a>`;
+function daftar(){
+  const q=$('cari').value.toLowerCase(),t=$('topik').value;
+  const h=DATA.bab.filter(b=>(!t||b.topik===t)&&(b.judul+b.materi.join(' ')).toLowerCase().includes(q));
+  $('hasil').innerHTML=h.map(kartu).join('')||'Belum ada materi yang cocok.';
+}
+function tampil(){
+  const [hal,id]=location.hash.slice(1).split('/');
+  const b=DATA.bab.find(x=>x.id===id),isi=$('isi');
+  scrollTo(0,0);
+  if(hal==='bab'&&b){
+    $('judul').textContent=b.judul;
+    isi.innerHTML=`<p><b>Tujuan:</b> ${b.tujuan}</p><h2>Materi</h2><div class="card">${b.materi.map(p=>`<p>${p}</p>`).join('')}</div>
+    <h2>Video</h2>${b.video?`<iframe height="360" src="https://www.youtube.com/embed/${b.video}" title="Video ${b.judul}" allowfullscreen></iframe><p>Sumber: ${b.kanal}</p>`:'<p>Video segera ditambahkan.</p>'}
+    <h2>Contoh soal</h2>${b.contoh.map(c=>`<details class="card"><summary>${c[0]}</summary>${c[1]}</details>`).join('')}
+    <h2>Simulasi</h2>${b.simulasi.map(s=>`<h3>${s.judul}</h3><iframe height="340" src="${s.file}" title="${s.judul}"></iframe>`).join('')}
+    <h2>Latihan</h2><p id="skor"></p>${b.soal.map((s,i)=>`<div class="card"><p>${i+1}. ${s.t}</p>${s.o.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join('')}<p></p></div>`).join('')}
+    <h2>LKPD</h2>${b.lkpd?`<a href="${b.lkpd}" download>Unduh LKPD (PDF)</a>`:'<p>LKPD segera ditambahkan.</p>'}`;
+    let benar=0,jawab=0;
+    isi.onclick=e=>{
+      const d=e.target.dataset;if(d.i===undefined)return;
+      const s=b.soal[d.i],kotak=e.target.parentElement,ok=+d.j===s.k;
+      kotak.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===s.k)x.className='benar'});
+      if(!ok)e.target.className='salah';
+      kotak.lastElementChild.textContent=(ok?'Benar. ':'Belum tepat. ')+s.b;
+      benar+=ok;jawab++;$('skor').textContent=`Skor: ${benar} benar dari ${jawab} soal dijawab.`;
+    };
+  }else if(hal==='materi'){
+    $('judul').textContent='Jelajahi materi';
+    isi.innerHTML=`<input id="cari" placeholder="Cari materi" aria-label="Cari materi"><select id="topik" aria-label="Topik"><option value="">Semua topik</option>${['Bilangan','Aljabar','Pengukuran','Geometri','Analisis Data dan Peluang'].map(t=>`<option>${t}</option>`).join('')}</select><div id="hasil"></div>`;
+    $('cari').oninput=$('topik').onchange=daftar;daftar();
+  }else if(hal==='info'){
+    $('judul').textContent='Papan informasi';
+    isi.innerHTML=DATA.info.map(i=>`<div class="card"><b>${i[0]}</b><br>${i[1]}</div>`).join('');
+  }else{
+    $('judul').textContent='Ingin belajar matematika apa hari ini?';
+    isi.innerHTML=`<h2>Kelas 7</h2><div class="grid">${DATA.bab.map(kartu).join('')}</div><h2>Segera hadir</h2><div class="grid"><div class="card">Kelas 8</div><div class="card">Kelas 9</div></div>`;
+  }
+}
+onhashchange=tampil;tampil();
+</script></body></html>
