@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Judul Materi - AXIOMA</title>
+<style>
+/* === TEMA AXIOMA: pakai blok ini di semua file, jangan diubah === */
+:root{--biru:#1D4ED8;--ungu:#4F46E5;--tinta:#14213D;--kuning:#FBBF24;--kuning-tua:#B45309;--benar:#DCFCE7;--salah:#FEE2E2}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--tinta);line-height:1.6;background:radial-gradient(#1D4ED81F 1.5px,transparent 2px) 0 0/26px 26px,linear-gradient(#E8EEFF,#FFF7E8);min-height:100vh}
+header{background:linear-gradient(#60A5FA,#4F46E5);color:#fff;text-align:center;padding:18px 16px;border-radius:0 0 28px 28px}
+h1{margin:0;font-size:clamp(20px,5vw,30px)}
+main{max-width:800px;margin:auto;padding:16px}
+h2{display:table;font-size:20px;margin:6px 0 12px;border-bottom:5px solid var(--kuning);border-radius:3px}
+.kartu{background:#fff;border-radius:18px;box-shadow:0 6px 18px #14213D14;padding:16px;margin-bottom:14px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;margin:0 8px 8px 0;border-radius:999px;border:1px solid #8794B0;background:#fff;color:var(--tinta);cursor:pointer}
+button.utama{border:0;background:var(--kuning);box-shadow:0 5px 0 var(--kuning-tua)}
+.benar{background:var(--benar);border:2px solid #15803D}.salah{background:var(--salah);border:2px solid #B91C1C}
+input[type=range]{width:100%;accent-color:var(--biru)}
+svg{width:100%}
+</style>
+</head>
+<body>
+
+<header><h1>Judul Materi</h1></header>
+
+<main>
+  <section class="kartu">
+    <h2>Materi</h2>
+    <p>Tulis penjelasan materi di sini.</p>
+  </section>
+
+  <section class="kartu">
+    <h2>Coba</h2>
+    <label>Geser angka: <b id="nilai">3</b><input id="geser" type="range" min="1" max="10" value="3"></label>
+    <p id="hasil" aria-live="polite"></p>
+  </section>
+
+  <section class="kartu">
+    <h2>Latihan</h2>
+    <p>2 + 3 = ...</p>
+    <button onclick="cek(this,false)">4</button>
+    <button onclick="cek(this,true)">5</button>
+    <p id="umpan" aria-live="polite"></p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+function gambar() {
+  const n = +$('geser').value;
+  $('nilai').textContent = n;
+  $('hasil').textContent = `Dua kali ${n} adalah ${2 * n}.`;
+}
+$('geser').oninput = gambar;
+gambar();
+
+function cek(tombol, benar) {
+  tombol.parentElement.querySelectorAll('button').forEach(b => b.className = '');
+  tombol.className = benar ? 'benar' : 'salah';
+  $('umpan').textContent = benar ? 'Benar!' : 'Belum tepat, coba lagi.';
+}
+</script>
+</body>
+</html>
