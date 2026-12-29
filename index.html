@@ -1,4 +1,5 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AXIOMA, matematika SMP</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><text y=%2226%22 font-size=%2228%22>π</text></svg>"><title>AXIOMA, matematika SMP</title>
+<meta name="claude:search" content="AXIOMA adalah situs belajar matematika SMP berbahasa Indonesia. Berisi materi Bilangan Bulat, contoh soal, simulasi garis bilangan, dan latihan dengan skor.">
 <style>
 :root{--b:#1D4ED8;--i:#14213D}
 body{margin:0;font-family:system-ui,sans-serif;background:#F4F6FB;color:var(--i);line-height:1.6}
@@ -10,50 +11,310 @@ main{max-width:900px;margin:auto;padding:20px}
 input,select,button{font:inherit;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #8794B0;margin:0 8px 8px 0}
 button{cursor:pointer;background:#fff}iframe{width:100%;border:0;border-radius:12px;background:#fff}
 .benar{background:#DCFCE7}.salah{background:#FEE2E2}
+
+body{background:linear-gradient(#E8EEFF,#F8F9FD) fixed}
+nav{position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #14213D1A;align-items:center}
+nav a{text-decoration:none;font-weight:700}
+header{position:relative;overflow:hidden;padding:44px 20px;background:linear-gradient(120deg,#1D4ED8,#6D28D9)}
+header h1{position:relative;max-width:900px;margin:auto}
+header span{position:absolute;font-size:42px;opacity:.25;animation:apung 5s ease-in-out infinite alternate}
+.card{border:0;border-radius:18px;box-shadow:0 6px 18px #14213D14;animation:masuk .4s both}
+a.card{border-top:6px solid #F59E0B;transition:transform .2s}a.card:hover,a.card:focus-visible{transform:translateY(-6px)}
+button{border-radius:999px;transition:transform .15s}button:hover:enabled{transform:scale(1.06)}
+button:disabled{color:var(--i)}
+.benar{animation:pop .4s;border:2px solid #15803D}.salah{animation:goyang .4s;border:2px solid #B91C1C}
+.konfeti{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:jatuh 2.5s linear forwards}
+@keyframes masuk{from{opacity:0;transform:translateY(16px)}}
+@keyframes apung{to{transform:translateY(-18px) rotate(12deg)}}
+@keyframes pop{50%{transform:scale(1.15)}}
+@keyframes goyang{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes jatuh{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.konfeti{display:none}}
+
+#menu{display:flex;flex-wrap:wrap;gap:18px;align-items:center}#burger{display:none}
+#drop{position:relative;font-weight:700}#drop summary{cursor:pointer;list-style:none}
+#drop div{position:absolute;right:0;background:#fff;border:1px solid #D5DCEB;border-radius:10px;padding:8px 14px;min-width:220px}#drop div a{display:block;padding:6px 0}
+@media(max-width:700px){#burger{display:block}#menu{display:none;width:100%;flex-direction:column;align-items:flex-start}#menu.buka{display:flex}#drop div{position:static}}
+header h1,#cta{text-align:center}#cta{display:none}
+body.depan header{min-height:240px;padding:80px 20px 90px;background:radial-gradient(120% 60% at 20% 110%,#1E1B4B 60%,transparent 61%),radial-gradient(110% 70% at 90% 115%,#3730A3 60%,transparent 61%),linear-gradient(#60A5FA,#4F46E5)}
+body.depan #cta{display:block;position:relative;width:max-content;margin:18px auto 0;background:#fff;padding:10px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.atas{display:grid;grid-template-columns:3fr 1fr;gap:16px}@media(max-width:700px){.atas{grid-template-columns:1fr}}
+.geser{text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+footer{background:#14213D;color:#fff;padding:24px 20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer a{color:#fff}
+p a:hover{background:var(--i);color:#fff}
+
+.merek{width:100%;text-align:center}nav .merek b{display:block;margin:0;font-size:38px;letter-spacing:6px;background:linear-gradient(90deg,#1D4ED8,#9333EA,#F59E0B,#1D4ED8);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 8s linear infinite}
+.merek small{display:block;font-weight:700;font-size:14px}
+#menu{justify-content:center;flex:1}
+body{background:radial-gradient(#1D4ED81F 1.5px,transparent 2px) 0 0/26px 26px fixed,linear-gradient(#E8EEFF,#FFF7E8) fixed}
+header{border-radius:0 0 36px 36px;text-align:center}
+#cta{background:#FBBF24!important;color:#14213D;box-shadow:0 6px 0 #B45309}
+main h2{display:table;border-bottom:5px solid #FBBF24;border-radius:3px}
+.geser{background:linear-gradient(135deg,#DBEAFE,#F3E8FF)}
+.kelas{text-align:center;padding:28px 16px}.kelas i{display:block;font:800 64px system-ui;color:#1D4ED8}.k7{background:linear-gradient(160deg,#FEF3C7,#fff)}.kunci{opacity:.65}
+.grid .card:nth-child(3n+2){border-top:6px solid #8B5CF6}.grid .card:nth-child(3n){border-top:6px solid #10B981}
+@keyframes kilau{to{background-position:300%}}
+@media(max-width:700px){nav .merek b{font-size:28px}#burger{margin:auto}#menu{flex:none;align-items:center}}
+
+/* desain baru */
+main{max-width:1040px;padding:16px}
+nav{padding:6px max(16px,calc((100% - 1040px)/2));flex-wrap:wrap;gap:8px}
+nav .merek{width:auto;text-align:left;margin-right:auto}nav .merek b{font-size:28px;letter-spacing:4px;line-height:1.2}nav .merek small{font-size:11px;line-height:1.3}
+#menu{flex:none;justify-content:flex-end}#menu button{margin:0}
+header{padding:20px 16px;border-radius:0 0 28px 28px}
+.hero-chr{display:none}
+body.depan header{min-height:0;padding:28px 16px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;max-width:none}
+body.depan header .tengah{grid-column:2;grid-row:1;align-self:center;padding-bottom:40px;position:relative}
+body.depan .hero-chr{display:block;position:relative;height:250px;grid-row:1;filter:drop-shadow(0 8px 8px #0003)}
+body.depan .hero-chr.kiri{grid-column:1;justify-self:end;margin-right:24px}body.depan .hero-chr.kanan{grid-column:3;justify-self:start;margin-left:24px}
+header h1{font-size:clamp(24px,4vw,38px);line-height:1.2}
+header p{display:none;margin:8px 0 0;font-weight:600}body.depan header p{display:block}
+.card{margin-bottom:0}main>*{margin-top:0;margin-bottom:14px}main h2{margin:18px 0 12px}
+.atas{grid-template-columns:2fr 1fr;gap:14px}
+.geser{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.geser>div{flex:1}.geser h2{margin:0 auto!important}
+.geser .chr{height:180px}
+aside.card{display:flex;flex-direction:column;align-items:center;text-align:center}aside .chr{height:130px;margin-top:auto}
+.baris{display:flex;align-items:center;gap:14px}.baris>div{flex:1}.baris .chr{height:130px;flex:none}.baris h2{margin-top:0}
+.topik{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.topik a{text-align:center;font-weight:700;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px}.topik .chr{height:110px}
+.kls{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:8px}.kls .chr{height:105px}.kunci .chr{filter:grayscale(1)}
+.kelas .chr{height:150px;display:block;margin:auto}
+h2 .chr{height:54px;vertical-align:middle;margin-right:8px}
+.umpan{display:flex;align-items:center;gap:10px;font-weight:600}.umpan .chr{height:80px}
+#hasil{margin-top:8px}
+footer{padding:16px max(16px,calc((100% - 1040px)/2))}
+@media(max-width:700px){
+nav .merek{width:auto}#burger{display:block;margin:0}#menu{display:none;width:100%}#menu.buka{display:flex}
+body.depan header{grid-template-columns:1fr 1fr;padding-top:22px}
+body.depan header .tengah{grid-column:1/3;padding-bottom:8px}
+body.depan .hero-chr{height:150px;grid-row:2}body.depan .hero-chr.kiri{grid-column:1;margin-right:8px}body.depan .hero-chr.kanan{grid-column:2;margin-left:8px}
+.atas{grid-template-columns:1fr}.topik{grid-template-columns:repeat(2,1fr)}.topik a:last-child{grid-column:1/3}
+.geser .chr{height:120px}.baris .chr{height:100px}}
+
+.sisi{display:none}
+body.depan header{grid-template-columns:auto minmax(0,560px) auto;justify-content:center;align-items:end;column-gap:20px;padding:12px 12px 0}
+body.depan header .tengah{grid-column:2;grid-row:1;align-self:center;padding:8px 0 20px}
+body.depan .sisi{display:block;grid-row:1;height:200px;position:relative;filter:drop-shadow(0 6px 8px #0004)}
+body.depan .sisi.kiri{grid-column:1}body.depan .sisi.kanan{grid-column:3}
+@media(max-width:700px){body.depan header{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}body.depan header .tengah{grid-column:1/3;padding:4px 0 6px}body.depan .sisi{grid-row:2;height:130px}body.depan .sisi.kiri{grid-column:1;justify-self:end}body.depan .sisi.kanan{grid-column:2;justify-self:start}}
+.topik .ikon{width:72px;height:72px}
+h2 .ikon{width:36px;height:36px;vertical-align:middle;margin-right:10px}
+.kls{justify-content:flex-start;gap:14px;align-items:center;padding:16px}.angka{font-size:34px;font-weight:800;width:60px;height:60px;display:grid;place-items:center;border-radius:16px;background:#DBEAFE;color:#1D4ED8}.kunci .angka{background:#E5E7EB;color:#4B5563}
+aside.card{align-items:flex-start;text-align:left}
+body.depan header{grid-template-columns:auto minmax(0,1fr) auto;column-gap:6px;padding:12px max(6px,calc((100% - 1000px)/2)) 0}
+body.depan header .tengah{grid-column:2;grid-row:1;align-self:center;padding:12px 0 28px}
+body.depan .sisi{grid-row:1;align-self:end;width:clamp(68px,19vw,150px);height:auto}
+body.depan .sisi.kiri{grid-column:1;justify-self:start}body.depan .sisi.kanan{grid-column:3;justify-self:end}
+@media(max-width:480px){header h1{font-size:21px}header p{font-size:14px}#cta{padding:8px 16px!important}}
+@media(max-width:700px){nav{flex-wrap:wrap}nav .merek{flex:1;min-width:0}}
+.buka>summary{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #C7D2FE;border-radius:16px;padding:12px 16px;font-weight:800;font-size:19px;cursor:pointer;list-style:none;box-shadow:0 4px 0 #C7D2FE}
+.buka>summary::-webkit-details-marker{display:none}.buka>summary::after{content:"▸";margin-left:auto}.buka[open]>summary::after{content:"▾"}
+.buka>summary .ikon{width:36px;height:36px}.buka>.isi{padding:14px 0 0}.buka>.isi>*{margin:0 0 12px}
+/* gerak */
+body.depan .sisi{animation:melayang 3s ease-in-out infinite alternate}body.depan .sisi.kanan{animation-delay:-1.5s}
+#cta{animation:denyut 1.6s ease-in-out infinite}
+.topik .ikon{animation:loncat 2.4s ease-in-out infinite}.topik a:nth-child(2) .ikon{animation-delay:.2s}.topik a:nth-child(3) .ikon{animation-delay:.4s}.topik a:nth-child(4) .ikon{animation-delay:.6s}.topik a:nth-child(5) .ikon{animation-delay:.8s}
+.geser .chr,section.card .chr{animation:melayang 2.6s ease-in-out infinite alternate}
+@keyframes melayang{to{transform:translateY(-10px)}}
+@keyframes denyut{50%{transform:scale(1.07)}}
+@keyframes loncat{0%,70%,100%{transform:none}80%{transform:translateY(-9px) rotate(-6deg)}90%{transform:translateY(0) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.kosong{border:2px dashed #A5B4FC;border-radius:16px;background:#fff;text-align:center;padding:22px 16px;color:#4B5563;font-weight:600}
+.kosong.video{aspect-ratio:16/9;max-height:320px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-bottom:14px}.kosong.video b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E0E7FF;color:#4F46E5;font-size:26px}
+/* bab bertahap */
+.peta{display:block;position:static;background:#fff;border-radius:18px;box-shadow:0 6px 18px #14213D14;padding:4px 0;overflow-x:auto}
+.peta>div{position:relative;height:130px}.peta svg{position:absolute;inset:0;width:100%;height:100%}.peta path{fill:none;stroke:#A5B4FC;stroke-width:5;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.peta .titik{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #6366F1;color:#3730A3}
+.peta .titik.selesai{background:#DCFCE7;border-color:#15803D}.peta .titik.kini{background:#FBBF24;border-color:#B45309;color:#14213D}
+.titik em{position:absolute;top:36px;font-style:normal;font-size:12px;letter-spacing:1px;color:#D97706;white-space:nowrap}.titik em span,.bintang span{color:#D1D5DB}
+.pion{position:absolute;height:60px;transform:translateX(-50%);animation:melayang 2.6s ease-in-out infinite alternate;pointer-events:none}
+.piala{position:absolute;transform:translate(-50%,-50%);font-size:32px}
+.pemandu{display:flex;align-items:flex-end;gap:12px}.pemandu img{height:110px}
+.pemandu p{position:relative;background:#FEF3C7;border:2px solid #FBBF24;border-radius:18px;padding:10px 16px;margin:0 0 24px;font-weight:600}
+.pemandu p::before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:#FEF3C7;border-left:2px solid #FBBF24;border-bottom:2px solid #FBBF24;transform:rotate(45deg)}
+.pilih{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pilih button{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:16px;padding:10px 2px;margin:0;font-weight:700;font-size:13px;line-height:1.2;border:2px solid #C7D2FE;box-shadow:0 4px 0 #C7D2FE}
+.pilih img{width:36px;height:36px}.pilih button[aria-expanded=true]{background:#E0E7FF;border-color:#4F46E5;box-shadow:0 4px 0 #4F46E5}
+#panel>*{margin:0 0 12px}.contoh ol{padding-left:20px;margin:8px 0}
+.maju-bar{height:10px;border-radius:9px;background:#E5E7EB;overflow:hidden}.maju-bar i{display:block;height:100%;background:#4F46E5}
+.lanjut,.arah .maju{background:#FBBF24!important;border:0;box-shadow:0 4px 0 #B45309}
+.hasil-latihan{text-align:center}.hasil-latihan img{height:130px}.bintang{font-size:44px;color:#F59E0B}
+.arah{display:flex;justify-content:space-between;gap:10px}.arah a{background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;color:#14213D;box-shadow:0 4px 0 #C7D2FE}
+a.kosong.video{text-decoration:none;background:linear-gradient(135deg,#E0E7FF,#FEF3C7)}
 </style></head><body>
-<nav><b>AXIOMA</b><a href="#beranda">Beranda</a><a href="#materi">Materi</a><a href="#info">Papan informasi</a></nav>
-<header><h1 id="judul"></h1></header><main id="isi"></main>
+<nav><div class="merek"><b>AXIOMA</b><small>Dasar yang Jelas untuk Matematika yang Lebih Mudah</small></div><button id="burger" aria-label="Buka menu">☰</button><div id="menu"><a href="#beranda">Beranda</a><a href="#materi">Materi</a><details id="drop"><summary>Topik ▾</summary><div><a href="#materi-Bilangan">Bilangan</a><a href="#materi-Aljabar">Aljabar</a><a href="#materi-Pengukuran">Pengukuran</a><a href="#materi-Geometri">Geometri</a><a href="#materi-Analisis-Data-dan-Peluang">Analisis Data dan Peluang</a></div></details><a href="#bank">Bank soal</a><a href="#info">Papan informasi</a><button id="suara"></button></div></nav>
+<header><span aria-hidden="true" style="left:6%;top:8%;animation-delay:-0s">π</span><span aria-hidden="true" style="left:24%;top:62%;animation-delay:-1s">√</span><span aria-hidden="true" style="left:52%;top:5%;animation-delay:-2s">∑</span><span aria-hidden="true" style="left:72%;top:60%;animation-delay:-3s">÷</span><span aria-hidden="true" style="left:90%;top:15%;animation-delay:-4s">△</span><div class="tengah"><h1 id="judul"></h1><p>Baca, coba, lalu latihan. Pelan-pelan juga bisa!</p><a id="cta" href="#kelas">Mulai belajar</a></div><img class="sisi kiri" src="img/header-cewe.webp" alt="Siswi AXIOMA melambaikan tangan"><img class="sisi kanan" src="img/header-cowo.webp" alt="Siswa AXIOMA melambaikan tangan"></header><main id="isi"></main><footer><div><b>Kontak</b><br><a href="mailto:hibahjarpaksmpn1surakarta@gmail.com" style="overflow-wrap:anywhere">hibahjarpaksmpn1surakarta@gmail.com</a></div><div><b>Jelajahi</b><br><a href="#materi">Materi</a>, <a href="#info">Informasi</a></div><div>© 2026 AXIOMA</div></footer>
 <script src="data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const kartu=b=>`<a class="card" href="#bab/${b.id}"><b>${b.judul}</b><br>Kelas ${b.kelas}, ${b.topik}</a>`;
+const kartu=b=>`<a class="card" href="#bab-${b.id}"><b>${b.judul}</b><br>Kelas ${b.kelas}, ${b.topik}</a>`;
 function daftar(){
   const q=$('cari').value.toLowerCase(),t=$('topik').value;
-  const h=DATA.bab.filter(b=>(!t||b.topik===t)&&(b.judul+b.materi.join(' ')).toLowerCase().includes(q));
-  $('hasil').innerHTML=h.map(kartu).join('')||'Belum ada materi yang cocok.';
+  const h=DATA.bab.filter(b=>(!t||b.topik===t)&&(b.judul+b.materi.join(' ')+JSON.stringify(b.bagian||'')).toLowerCase().includes(q));
+  $('hasil').innerHTML=h.map(kartu).join('')||'<div class="card baris"><img class="chr" src="img/cewe02.webp" alt=""><div>Belum ada materi yang cocok.</div></div>';
+}
+// === Bab bertahap: peta petualangan, pemandu, bintang ===
+let bintang={};
+try{bintang=JSON.parse(localStorage.getItem('bintang'))||{}}catch(e){}
+const bintangHtml=n=>'★'.repeat(n)+'<span>'+'★'.repeat(3-n)+'</span>';
+const kosong=t=>`<div class="kosong">${t}</div>`;
+function peta(b,no){
+  const N=b.bagian.length,x=i=>(i+.5)/(N+1)*100,y=i=>i%2?58:88;
+  let d=`M${x(0)} ${y(0)}`;
+  for(let i=1;i<=N;i++){const t=(x(i-1)+x(i))/2;d+=`C${t} ${y(i-1)} ${t} ${y(i)} ${x(i)} ${y(i)}`}
+  return `<nav class="peta" aria-label="Peta bagian"><div style="min-width:${(N+1)*54}px">
+  <svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>
+  ${b.bagian.map((g,i)=>{const s=bintang[b.id+'-'+(i+1)];return `<a href="#bab-${b.id}-b${i+1}" class="titik${i+1===no?' kini':''}${s!==undefined?' selesai':''}" style="left:${x(i)}%;top:${y(i)}px" aria-label="Bagian ${i+1}: ${g.judul}"${i+1===no?' aria-current="step"':''}>${i+1}<em>${s!==undefined?bintangHtml(s):''}</em></a>`}).join('')}
+  <img class="pion" src="img/${no%2?'header-cewe':'header-cowo'}.webp" alt="" style="left:${x(no-1)}%;top:${y(no-1)-80}px">
+  <span class="piala" style="left:${x(N)}%;top:${y(N)}px" aria-hidden="true">🏆</span></div></nav>`;
+}
+function tampilBagian(b,no){
+  const N=b.bagian.length;no=Math.min(Math.max(no,1),N);
+  const g=b.bagian[no-1],siapa=no%2?'cewe':'cowo',isi=$('isi'),kunci=b.id+'-'+no;
+  $('judul').textContent=b.judul;
+  const video=!g.video?'<div class="kosong video"><b>▶</b>Video segera ditambahkan</div>':
+    (!window.claude&&location.protocol.startsWith('http')?`<iframe height="340" src="https://www.youtube.com/embed/${g.video}" title="Video ${g.judul}" allowfullscreen></iframe>`:
+    `<a class="kosong video" href="https://youtu.be/${g.video}" target="_blank" rel="noopener"><b>▶</b>Putar video di YouTube</a>`)+
+    `<p><a href="https://youtu.be/${g.video}" target="_blank" rel="noopener">Tonton di YouTube ›</a></p>`;
+  isi.innerHTML=`${peta(b,no)}
+  <div class="pemandu"><img src="img/${siapa}${no===N?'12':'14'}.webp" alt=""><p>${g.pesan||'Yuk belajar bagian ini!'}</p></div>
+  <h2><img class="ikon" src="ikon/materi.svg" alt="">Bagian ${no}: ${g.judul}</h2>
+  <div class="card">${(g.materi||[]).map(p=>`<p>${p}</p>`).join('')||'Materi segera ditambahkan.'}</div>
+  <h2><img class="ikon" src="ikon/video.svg" alt="">Video</h2>${video}
+  <div class="pilih">${[['contoh','Contoh soal'],['simulasi','Simulasi'],['latihan','Latihan'],['lkpd','LKPD']].map(([k,t])=>`<button data-tab="${k}" aria-expanded="false"><img src="ikon/${k}.svg" alt="">${t}</button>`).join('')}</div>
+  <div id="panel"></div>
+  <div class="arah">${no>1?`<a href="#bab-${b.id}-b${no-1}">‹ Sebelumnya</a>`:'<span></span>'}${no<N?`<a class="maju" href="#bab-${b.id}-b${no+1}">Berikutnya ›</a>`:'<a class="maju" href="#materi">Bab lain ›</a>'}</div>`;
+  const panel=$('panel');let n=0,benar=0;
+  function soal(){
+    const s=g.soal[n];
+    panel.innerHTML=`<div class="card"><div class="maju-bar"><i style="width:${n/g.soal.length*100}%"></i></div><p><b>Soal ${n+1} dari ${g.soal.length}</b><br>${s.t}</p>${s.o.map((o,j)=>`<button data-p="${j}">${o}</button>`).join('')}<div id="umpan" aria-live="polite"></div></div>`;
+  }
+  function hasil(){
+    const r=benar/g.soal.length,bt=r===1?3:r>=.6?2:benar?1:0;
+    bintang[kunci]=Math.max(bt,bintang[kunci]||0);
+    try{localStorage.setItem('bintang',JSON.stringify(bintang))}catch(e){}
+    panel.innerHTML=`<div class="card hasil-latihan"><img src="img/${siapa}${bt>=2?'17':'02'}.webp" alt=""><div class="bintang">${bintangHtml(bt)}</div><p><b>${benar} benar dari ${g.soal.length} soal.</b><br>${bt===3?'Sempurna!':bt===2?'Bagus, sedikit lagi!':'Ayo coba lagi, kamu pasti bisa.'}</p><button data-ulang>Ulangi latihan</button></div>`;
+    document.querySelector('.peta').outerHTML=peta(b,no);
+    if(bt>=2){nada([523,659,784,1047],'triangle');konfeti()}
+  }
+  const buat={
+    contoh:()=>(g.contoh||[]).map(c=>`<div class="card contoh"><b>${c[0]}</b><ol>${c[1].map(l=>`<li hidden>${l}</li>`).join('')}</ol><button data-langkah>Lihat langkah</button></div>`).join('')||kosong('Contoh soal segera ditambahkan'),
+    simulasi:()=>(g.simulasi||[]).map(x=>`<h3>${x.judul}</h3><iframe height="360" src="${x.file}" title="${x.judul}"></iframe>`).join('')||kosong('Simulasi segera ditambahkan'),
+    lkpd:()=>b.lkpd?`<div class="card"><b>LKPD ${b.judul}</b><p>Kerjakan setelah mempelajari materinya.</p><a href="${b.lkpd}" ${b.lkpd.startsWith('http')?'target="_blank" rel="noopener"':'download'}>Buka LKPD (PDF) ›</a></div>`:kosong('LKPD segera ditambahkan')
+  };
+  isi.onclick=e=>{
+    const t=e.target.closest('button');if(!t)return;
+    if(t.dataset.tab){
+      const buka=t.getAttribute('aria-expanded')!=='true';
+      isi.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-expanded',buka&&x===t));
+      panel.innerHTML='';if(!buka)return;
+      if(t.dataset.tab!=='latihan')panel.innerHTML=buat[t.dataset.tab]();
+      else if(g.soal&&g.soal.length){n=0;benar=0;soal()}else panel.innerHTML=kosong('Latihan segera ditambahkan');
+    }else if(t.hasAttribute('data-langkah')){
+      const li=t.parentElement.querySelector('li[hidden]');if(li)li.hidden=false;
+      if(!t.parentElement.querySelector('li[hidden]'))t.remove();else t.textContent='Langkah berikutnya';
+    }else if(t.dataset.p!==undefined){
+      const s=g.soal[n],ok=+t.dataset.p===s.k;
+      panel.querySelectorAll('[data-p]').forEach((x,j)=>{x.disabled=true;if(j===s.k)x.className='benar'});
+      if(!ok)t.className='salah';benar+=ok;
+      nada(...(ok?[[523,659,784]]:[[220,160],'square']));
+      $('umpan').innerHTML=`<p><b>${ok?'Benar!':'Belum tepat.'}</b> ${s.b}</p><button class="lanjut" data-lanjut>${n+1<g.soal.length?'Soal berikutnya':'Lihat bintang'} ›</button>`;
+    }else if(t.hasAttribute('data-lanjut')){
+      n++;n<g.soal.length?soal():hasil();
+    }else if(t.hasAttribute('data-ulang')){n=0;benar=0;soal()}
+  };
 }
 function tampil(){
-  const [hal,id]=location.hash.slice(1).split('/');
-  const b=DATA.bab.find(x=>x.id===id),isi=$('isi');
+  const [hal,...sisa]=decodeURIComponent(location.hash.slice(1)).split('-'),id=sisa.join('-'),nama=hal==='materi'?id.replace(/-/g,' '):id;
+  document.body.classList.toggle('depan',!['bab','materi','info','kelas','pilih','bank'].includes(hal));
+  $('menu').classList.remove('buka');$('drop').open=false;
+  const m=id.match(/^(.*)-b(\d+)$/),b=DATA.bab.find(x=>x.id===(m?m[1]:id)),isi=$('isi');
+  isi.onclick=null;
   scrollTo(0,0);
-  if(hal==='bab'&&b){
+  if(hal==='bab'&&b&&b.bagian){
+    tampilBagian(b,m?+m[2]:1);
+  }else if(hal==='bab'&&b){
     $('judul').textContent=b.judul;
-    isi.innerHTML=`<p><b>Tujuan:</b> ${b.tujuan}</p><h2>Materi</h2><div class="card">${b.materi.map(p=>`<p>${p}</p>`).join('')}</div>
-    <h2>Video</h2>${b.video?`<iframe height="360" src="https://www.youtube.com/embed/${b.video}" title="Video ${b.judul}" allowfullscreen></iframe><p>Sumber: ${b.kanal}</p>`:'<p>Video segera ditambahkan.</p>'}
-    <h2>Contoh soal</h2>${b.contoh.map(c=>`<details class="card"><summary>${c[0]}</summary>${c[1]}</details>`).join('')}
-    <h2>Simulasi</h2>${b.simulasi.map(s=>`<h3>${s.judul}</h3><iframe height="340" src="${s.file}" title="${s.judul}"></iframe>`).join('')}
-    <h2>Latihan</h2><p id="skor"></p>${b.soal.map((s,i)=>`<div class="card"><p>${i+1}. ${s.t}</p>${s.o.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join('')}<p></p></div>`).join('')}
-    <h2>LKPD</h2>${b.lkpd?`<a href="${b.lkpd}" download>Unduh LKPD (PDF)</a>`:'<p>LKPD segera ditambahkan.</p>'}`;
+    isi.innerHTML=`<p><b>Tujuan:</b> ${b.tujuan}</p><h2><img class="ikon" src="ikon/materi.svg" alt="">Materi</h2><div class="card">${b.materi.map(p=>`<p>${p}</p>`).join('')}</div>
+    <h2><img class="ikon" src="ikon/video.svg" alt="">Video</h2>${b.video?`<iframe height="360" src="https://www.youtube.com/embed/${b.video}" title="Video ${b.judul}" allowfullscreen></iframe><p>Sumber: ${b.kanal}<br><a href="https://youtu.be/${b.video}" target="_blank" rel="noopener">Tonton di YouTube</a></p>`:'<div class="kosong video"><b>▶</b>Video segera ditambahkan</div>'}
+    <details class="buka"><summary><img class="ikon" src="ikon/contoh.svg" alt="">Contoh soal</summary><div class="isi">${b.contoh.map(c=>`<details class="card"><summary>${c[0]}</summary>${c[1]}</details>`).join('')||'<div class="kosong">Contoh soal segera ditambahkan</div>'}
+    </div></details>
+    <details class="buka"><summary><img class="ikon" src="ikon/simulasi.svg" alt="">Simulasi</summary><div class="isi">${b.simulasi.map(s=>`<h3>${s.judul}</h3><iframe height="360" src="${s.file}" title="${s.judul}"></iframe>`).join('')||'<div class="kosong">Simulasi segera ditambahkan</div>'}
+    </div></details>
+    <details class="buka"><summary><img class="ikon" src="ikon/latihan.svg" alt="">Latihan</summary><div class="isi"><p id="skor"></p>${b.soal.length?'':'<div class="kosong">Latihan segera ditambahkan</div>'}${b.soal.map((s,i)=>`<div class="card"><p>${i+1}. ${s.t}</p>${s.o.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join('')}<p></p></div>`).join('')}
+    </div></details>
+    <details class="buka"><summary><img class="ikon" src="ikon/lkpd.svg" alt="">LKPD</summary><div class="isi">${b.lkpd?`<a href="${b.lkpd}" ${b.lkpd.startsWith('http')?'target="_blank" rel="noopener"':'download'}>Unduh LKPD (PDF)</a>`:'<div class="kosong">LKPD segera ditambahkan</div>'}</div></details>`;
     let benar=0,jawab=0;
     isi.onclick=e=>{
       const d=e.target.dataset;if(d.i===undefined)return;
       const s=b.soal[d.i],kotak=e.target.parentElement,ok=+d.j===s.k;
       kotak.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===s.k)x.className='benar'});
       if(!ok)e.target.className='salah';
-      kotak.lastElementChild.textContent=(ok?'Benar. ':'Belum tepat. ')+s.b;
+      kotak.lastElementChild.className='umpan';kotak.lastElementChild.innerHTML=`<img class="chr" src="img/${ok?(d.i%2?'cowo12':'cewe12'):(d.i%2?'cowo02':'cewe02')}.webp" alt=""><span>${ok?'Benar! ':'Belum tepat. '}${s.b}</span>`;
       benar+=ok;jawab++;$('skor').textContent=`Skor: ${benar} benar dari ${jawab} soal dijawab.`;
+      if(jawab===b.soal.length)$('skor').innerHTML+=' <span class="umpan"><img class="chr" src="img/cewe17.webp" alt=""><img class="chr" src="img/cowo17.webp" alt="">Latihan selesai, hebat!</span>';
     };
+  }else if(hal==='kelas'){
+    $('judul').textContent='Pilih kelasmu';
+    isi.innerHTML=`<div class="grid"><a class="card kelas k7" href="#pilih-7"><i>7</i><b>Kelas 7</b><br>Pilih materi</a><div class="card kelas kunci"><i>8</i><b>Kelas 8</b><br>Segera hadir</div><div class="card kelas kunci"><i>9</i><b>Kelas 9</b><br>Segera hadir</div></div>`;
+  }else if(hal==='pilih'){
+    $('judul').textContent=`Pilih materi kelas ${id}`;
+    const h=DATA.bab.filter(x=>String(x.kelas)===id);
+    isi.innerHTML=`<div class="card baris"><div><b>Mau belajar apa hari ini?</b><br>Pilih satu materi di bawah.<br><a href="#kelas">‹ Ganti kelas</a></div><img class="chr" src="img/cewe10.webp" alt=""></div><div class="grid">${h.map(kartu).join('')||'<p>Materi segera hadir.</p>'}</div>`;
   }else if(hal==='materi'){
     $('judul').textContent='Jelajahi materi';
-    isi.innerHTML=`<input id="cari" placeholder="Cari materi" aria-label="Cari materi"><select id="topik" aria-label="Topik"><option value="">Semua topik</option>${['Bilangan','Aljabar','Pengukuran','Geometri','Analisis Data dan Peluang'].map(t=>`<option>${t}</option>`).join('')}</select><div id="hasil"></div>`;
-    $('cari').oninput=$('topik').onchange=daftar;daftar();
+    isi.innerHTML=`<div class="card baris"><img class="chr" src="img/cewe15.webp" alt=""><div><b>Cari materi yang kamu butuhkan</b><br>Ketik kata kunci atau pilih topik.</div></div><input id="cari" placeholder="Cari materi" aria-label="Cari materi"><select id="topik" aria-label="Topik"><option value="">Semua topik</option>${['Bilangan','Aljabar','Pengukuran','Geometri','Analisis Data dan Peluang'].map(t=>`<option>${t}</option>`).join('')}</select><div id="hasil"></div>`;
+    $('topik').value=nama;$('cari').oninput=$('topik').onchange=daftar;daftar();
+  }else if(hal==='bank'){
+    $('judul').textContent='Bank soal';
+    isi.innerHTML=(DATA.bank||[]).map(x=>`<div class="card"><b>${x.judul}</b><br>Kelas ${x.kelas}<br><a href="${x.file}" ${x.file.startsWith('http')?'target="_blank" rel="noopener"':'download'}>Buka soal ›</a></div>`).join('')||'<div class="card baris"><img class="chr" src="img/cewe02.webp" alt=""><div><b>Belum ada soal.</b><br>Bank soal segera ditambahkan.</div></div>';
   }else if(hal==='info'){
     $('judul').textContent='Papan informasi';
-    isi.innerHTML=DATA.info.map(i=>`<div class="card"><b>${i[0]}</b><br>${i[1]}</div>`).join('');
+    isi.innerHTML=DATA.info.map(i=>`<div class="card baris"><img class="chr" src="img/cewe14.webp" alt=""><div><b>${i[0]}</b><br>${i[1]}</div></div>`).join('');
   }else{
-    $('judul').textContent='Ingin belajar matematika apa hari ini?';
-    isi.innerHTML=`<h2>Kelas 7</h2><div class="grid">${DATA.bab.map(kartu).join('')}</div><h2>Segera hadir</h2><div class="grid"><div class="card">Kelas 8</div><div class="card">Kelas 9</div></div>`;
+    $('judul').textContent='Ayo mulai petualangan matematikamu';
+    isi.innerHTML=`<div class="atas"><div class="card geser"><img class="chr" id="sg" alt=""><div><h2 id="sj"></h2><p id="st"></p><button id="kiri" aria-label="Sebelumnya">‹</button><span id="titik"></span> <button id="kanan" aria-label="Berikutnya">›</button></div></div>
+    <aside class="card"><b>📌 Informasi terbaru</b>${DATA.info.map(i=>`<p><a href="#info">${i[0]}</a><br>${i[1]}</p>`).join('')}<a href="#bab-bilangan-bulat" style="margin-top:auto;font-weight:700">Buka Bilangan Bulat ›</a></aside></div>
+    <h2>Jelajahi topik</h2><div class="topik">${[['Bilangan','bilangan'],['Aljabar','aljabar'],['Pengukuran','pengukuran'],['Geometri','geometri'],['Analisis Data dan Peluang','data']].map(t=>`<a class="card" href="#materi-${t[0].replace(/ /g,'-')}"><img class="ikon" src="ikon/${t[1]}.svg" alt="">${t[0]}</a>`).join('')}</div>
+    <h2>Kelas</h2><div class="grid"><a class="card kls" href="#pilih-7"><i class="angka" style="font-style:normal">7</i><span><b>Kelas 7</b><br>Sudah bisa dipelajari</span></a><div class="card kls kunci"><i class="angka" style="font-style:normal">8</i><span><b>Kelas 8</b><br>Segera hadir</span></div><div class="card kls kunci"><i class="angka" style="font-style:normal">9</i><span><b>Kelas 9</b><br>Segera hadir</span></div></div>
+    <section class="card baris" style="margin-top:14px"><img class="chr" src="img/cewe01.webp" alt=""><div><h2>✨ Tentang AXIOMA</h2><p>AXIOMA adalah ruang belajar matematika SMP. Mulai dari <a href="#bab-bilangan-bulat">Bilangan Bulat</a>: baca materi, pelajari contoh, coba simulasi, lalu berlatih.</p></div></section>`;
+    const slide=[['Pahami','Baca materi dan contoh soal.','cewe15'],['Coba','Geser angka pada simulasi garis bilangan.','cowo18'],['Latih','Kerjakan soal dan lihat pembahasannya.','cewe16']];
+    let n=0;const g=d=>{n=(n+d+3)%3;$('sg').src=`img/${slide[n][2]}.webp`;$('sj').textContent=slide[n][0];$('st').textContent=slide[n][1];$('titik').textContent=slide.map((_,i)=>i===n?'●':'○').join(' ')};
+    $('kiri').onclick=()=>g(-1);$('kanan').onclick=()=>g(1);g(0);
   }
 }
+// Efek suara dibuat langsung oleh browser, tanpa file audio
+let ac,bisu=false;
+try{bisu=localStorage.getItem('bisu')==='1'}catch(e){}
+function nada(daftar,jenis='sine'){
+  if(bisu)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    daftar.forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;
+      o.type=jenis;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2);
+    });
+  }catch(e){}
+}
+function konfeti(){
+  for(let i=0;i<60;i++){
+    const k=document.createElement('i');k.className='konfeti';
+    k.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 80% 55%);animation-delay:${Math.random()}s`;
+    document.body.append(k);setTimeout(()=>k.remove(),3600);
+  }
+}
+const tombol=document.getElementById('suara');
+const label=()=>tombol.textContent=bisu?'Suara: mati':'Suara: hidup';
+label();
+document.addEventListener('click',e=>{
+  const t=e.target.closest('a,button,summary');if(!t)return;
+  if(t===tombol){bisu=!bisu;try{localStorage.setItem('bisu',bisu?'1':'0')}catch(x){}label();nada([660]);return}
+  if(t.dataset.p!==undefined)return;
+  if(t.dataset.i===undefined){nada([440]);return}
+  nada(...(t.classList.contains('salah')?[[220,160],'square']:[[523,659,784]]));
+  const semua=[...document.querySelectorAll('button[data-i]')];
+  if(semua.every(x=>x.disabled))setTimeout(()=>{nada([523,659,784,1047,784,1047],'triangle');konfeti()},450);
+});
+$('burger').onclick=()=>$('menu').classList.toggle('buka');
 onhashchange=tampil;tampil();
 </script></body></html>
